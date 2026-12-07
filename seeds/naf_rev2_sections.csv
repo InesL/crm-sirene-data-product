@@ -1,0 +1,89 @@
+nomenclature,division,section,libelle_section
+NAFRev2,01,A,"Agriculture, sylviculture et pêche"
+NAFRev2,02,A,"Agriculture, sylviculture et pêche"
+NAFRev2,03,A,"Agriculture, sylviculture et pêche"
+NAFRev2,05,B,Industries extractives
+NAFRev2,06,B,Industries extractives
+NAFRev2,07,B,Industries extractives
+NAFRev2,08,B,Industries extractives
+NAFRev2,09,B,Industries extractives
+NAFRev2,10,C,Industrie manufacturière
+NAFRev2,11,C,Industrie manufacturière
+NAFRev2,12,C,Industrie manufacturière
+NAFRev2,13,C,Industrie manufacturière
+NAFRev2,14,C,Industrie manufacturière
+NAFRev2,15,C,Industrie manufacturière
+NAFRev2,16,C,Industrie manufacturière
+NAFRev2,17,C,Industrie manufacturière
+NAFRev2,18,C,Industrie manufacturière
+NAFRev2,19,C,Industrie manufacturière
+NAFRev2,20,C,Industrie manufacturière
+NAFRev2,21,C,Industrie manufacturière
+NAFRev2,22,C,Industrie manufacturière
+NAFRev2,23,C,Industrie manufacturière
+NAFRev2,24,C,Industrie manufacturière
+NAFRev2,25,C,Industrie manufacturière
+NAFRev2,26,C,Industrie manufacturière
+NAFRev2,27,C,Industrie manufacturière
+NAFRev2,28,C,Industrie manufacturière
+NAFRev2,29,C,Industrie manufacturière
+NAFRev2,30,C,Industrie manufacturière
+NAFRev2,31,C,Industrie manufacturière
+NAFRev2,32,C,Industrie manufacturière
+NAFRev2,33,C,Industrie manufacturière
+NAFRev2,35,D,"Production et distribution d'électricité, de gaz, de vapeur et d'air conditionné"
+NAFRev2,36,E,"Production et distribution d'eau ; assainissement, gestion des déchets et dépollution"
+NAFRev2,37,E,"Production et distribution d'eau ; assainissement, gestion des déchets et dépollution"
+NAFRev2,38,E,"Production et distribution d'eau ; assainissement, gestion des déchets et dépollution"
+NAFRev2,39,E,"Production et distribution d'eau ; assainissement, gestion des déchets et dépollution"
+NAFRev2,41,F,Construction
+NAFRev2,42,F,Construction
+NAFRev2,43,F,Construction
+NAFRev2,45,G,Commerce ; réparation d'automobiles et de motocycles
+NAFRev2,46,G,Commerce ; réparation d'automobiles et de motocycles
+NAFRev2,47,G,Commerce ; réparation d'automobiles et de motocycles
+NAFRev2,49,H,Transports et entreposage
+NAFRev2,50,H,Transports et entreposage
+NAFRev2,51,H,Transports et entreposage
+NAFRev2,52,H,Transports et entreposage
+NAFRev2,53,H,Transports et entreposage
+NAFRev2,55,I,Hébergement et restauration
+NAFRev2,56,I,Hébergement et restauration
+NAFRev2,58,J,Information et communication
+NAFRev2,59,J,Information et communication
+NAFRev2,60,J,Information et communication
+NAFRev2,61,J,Information et communication
+NAFRev2,62,J,Information et communication
+NAFRev2,63,J,Information et communication
+NAFRev2,64,K,Activités financières et d'assurance
+NAFRev2,65,K,Activités financières et d'assurance
+NAFRev2,66,K,Activités financières et d'assurance
+NAFRev2,68,L,Activités immobilières
+NAFRev2,69,M,"Activités spécialisées, scientifiques et techniques"
+NAFRev2,70,M,"Activités spécialisées, scientifiques et techniques"
+NAFRev2,71,M,"Activités spécialisées, scientifiques et techniques"
+NAFRev2,72,M,"Activités spécialisées, scientifiques et techniques"
+NAFRev2,73,M,"Activités spécialisées, scientifiques et techniques"
+NAFRev2,74,M,"Activités spécialisées, scientifiques et techniques"
+NAFRev2,75,M,"Activités spécialisées, scientifiques et techniques"
+NAFRev2,77,N,Activités de services administratifs et de soutien
+NAFRev2,78,N,Activités de services administratifs et de soutien
+NAFRev2,79,N,Activités de services administratifs et de soutien
+NAFRev2,80,N,Activités de services administratifs et de soutien
+NAFRev2,81,N,Activités de services administratifs et de soutien
+NAFRev2,82,N,Activités de services administratifs et de soutien
+NAFRev2,84,O,Administration publique
+NAFRev2,85,P,Enseignement
+NAFRev2,86,Q,Santé humaine et action sociale
+NAFRev2,87,Q,Santé humaine et action sociale
+NAFRev2,88,Q,Santé humaine et action sociale
+NAFRev2,90,R,"Arts, spectacles et activités récréatives"
+NAFRev2,91,R,"Arts, spectacles et activités récréatives"
+NAFRev2,92,R,"Arts, spectacles et activités récréatives"
+NAFRev2,93,R,"Arts, spectacles et activités récréatives"
+NAFRev2,94,S,Autres activités de services
+NAFRev2,95,S,Autres activités de services
+NAFRev2,96,S,Autres activités de services
+NAFRev2,97,T,Activités des ménages en tant qu'employeurs ; activités indifférenciées des ménages en tant que producteurs de biens et services pour usage propre
+NAFRev2,98,T,Activités des ménages en tant qu'employeurs ; activités indifférenciées des ménages en tant que producteurs de biens et services pour usage propre
+NAFRev2,99,U,Activités extra-territoriales
