@@ -1,0 +1,164 @@
+# Contrat de données du data product « comptes CRM enrichis SIRENE »
+# Format : Open Data Contract Standard (ODCS) v3 — https://bitol-io.github.io/open-data-contract-standard/
+# Validé par : uv run crm-sirene contrat   (validateur maison : src/crm_sirene/contract.py)
+apiVersion: v3.2.0
+kind: DataContract
+id: urn:datacontract:crm:mart-crm-enrichi
+name: Comptes CRM enrichis SIRENE
+version: 1.0.0
+status: active
+domain: crm
+dataProduct: referentiel-clients-b2b
+description:
+  purpose: >
+    Fournir aux équipes commerciales et marketing une liste de comptes B2B dont
+    l'identité (SIRET), le secteur (section NAF) et la taille sont vérifiés contre
+    le répertoire SIRENE de l'INSEE.
+  usage: >
+    Segmentation des comptes, priorisation de la prospection, tableau de bord qualité
+    du data steward (Power BI).
+  limitations: >
+    CRM SYNTHÉTIQUE (projet de formation). Données SIRENE du mois du téléchargement,
+    limitées à un département. Codes NAF en NAF rév. 2 : la bascule SIRENE en NAF 2025
+    (janvier 2027) rendra la section inconnue tant que le référentiel n'est pas migré.
+    Les entrepreneurs individuels et les unités en diffusion partielle sont exclus.
+team:
+  name: Data CRM (projet de formation)
+  members:
+    - username: data-steward
+      role: owner
+
+schema:
+  - name: mart_crm_enrichi
+    physicalName: mart_crm_enrichi
+    physicalType: table
+    description: Une ligne par compte du CRM, enrichie par rapprochement avec SIRENE.
+    quality:
+      - type: library
+        metric: rowCount
+        mustBeGreaterThan: 0
+      - type: sql
+        name: taux_rapprochement
+        description: Au moins 85 % des comptes doivent être rapprochés d'un SIRET.
+        dimension: accuracy
+        query: SELECT avg(CASE WHEN siret_retenu IS NOT NULL THEN 1 ELSE 0 END) FROM mart_crm_enrichi
+        mustBeBetween: [0.85, 1]
+      - type: sql
+        name: siret_partage_hors_doublons
+        description: >
+          Deux comptes non marqués doublons ne devraient pas pointer vers le même SIRET
+          (sinon : doublon non détecté ou faux positif du rapprochement par nom).
+        dimension: uniqueness
+        severity: warning
+        query: >
+          SELECT count(*) FROM (
+            SELECT siret_retenu FROM mart_crm_enrichi
+            WHERE NOT est_doublon AND siret_retenu IS NOT NULL
+            GROUP BY siret_retenu HAVING count(*) > 1)
+        mustBe: 0
+    properties:
+      - name: id_compte
+        logicalType: string
+        description: Identifiant du compte dans le CRM.
+        primaryKey: true
+        required: true
+        unique: true
+        logicalTypeOptions:
+          pattern: "^CPT-[0-9]{5}$"
+      - name: raison_sociale_crm
+        logicalType: string
+        description: Raison sociale telle que saisie dans le CRM.
+        required: true
+      - name: siret_saisi
+        logicalType: string
+        description: SIRET tel que saisi (peut être vide ou mal formaté).
+      - name: siret_luhn_valide
+        logicalType: boolean
+        description: Le SIRET saisi, une fois nettoyé, a-t-il une clé de Luhn valide ?
+        required: true
+      - name: siret_retenu
+        logicalType: string
+        description: SIRET de l'établissement SIRENE rapproché ; vide si aucun ou ambigu.
+        logicalTypeOptions:
+          pattern: "^[0-9]{14}$"
+      - name: methode_rapprochement
+        logicalType: string
+        description: siret_exact, siret_nettoye, nom_code_postal, ambigu ou aucun.
+        required: true
+        quality:
+          - type: sql
+            description: Valeurs autorisées uniquement.
+            query: >
+              SELECT count(*) FROM mart_crm_enrichi
+              WHERE methode_rapprochement NOT IN
+                ('siret_exact', 'siret_nettoye', 'nom_code_postal', 'ambigu', 'aucun')
+            mustBe: 0
+      - name: score_rapprochement
+        logicalType: number
+        description: 1 pour un rapprochement par SIRET ; similarité Jaro-Winkler sinon.
+        logicalTypeOptions:
+          minimum: 0
+          maximum: 1
+      - name: denomination_officielle
+        logicalType: string
+        description: Dénomination de l'unité légale dans SIRENE.
+      - name: code_naf
+        logicalType: string
+        description: Activité principale de l'établissement (code APE, ex. 62.01Z).
+        logicalTypeOptions:
+          pattern: "^[0-9]{2}\\.[0-9]{2}[A-Z]$"
+      - name: section_naf
+        logicalType: string
+        description: Section NAF rév. 2 (A à U).
+        logicalTypeOptions:
+          pattern: "^[A-U]$"
+        quality:
+          - type: sql
+            description: Tout compte rapproché doit avoir une section (détecte la bascule NAF 2025).
+            query: SELECT count(*) FROM mart_crm_enrichi WHERE siret_retenu IS NOT NULL AND section_naf IS NULL
+            mustBe: 0
+      - name: libelle_section
+        logicalType: string
+      - name: code_tranche_effectifs
+        logicalType: string
+        description: Tranche d'effectif salarié de l'établissement (code INSEE).
+      - name: classe_taille
+        logicalType: string
+        description: Regroupement propre au projet des tranches d'effectifs.
+      - name: categorie_entreprise
+        logicalType: string
+        description: PME, ETI ou GE (catégorie INSEE de l'unité légale).
+      - name: etat_administratif
+        logicalType: string
+        description: A (actif) ou F (fermé).
+      - name: est_ferme
+        logicalType: boolean
+        description: Vrai si l'établissement rapproché est fermé dans SIRENE.
+      - name: code_commune
+        logicalType: string
+        logicalTypeOptions:
+          pattern: "^[0-9AB]{5}$"
+      - name: libelle_commune
+        logicalType: string
+      - name: est_doublon
+        logicalType: boolean
+        required: true
+      - name: id_compte_maitre
+        logicalType: string
+        required: true
+      - name: segment_crm
+        logicalType: string
+        description: Segment saisi par les commerciaux.
+      - name: segment_recommande
+        logicalType: string
+        description: Segment déduit de SIRENE (Grands comptes, PME, TPE).
+      - name: date_traitement
+        logicalType: date
+        required: true
+
+# Engagement de service : rafraîchissement mensuel (le stock SIRENE est publié chaque mois).
+# Section non contrôlée par le validateur maison.
+slaProperties:
+  - property: frequency
+    value: 30
+    unit: d
