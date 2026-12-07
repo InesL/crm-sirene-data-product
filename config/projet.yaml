@@ -1,0 +1,43 @@
+# Configuration du projet — modifie ce fichier plutôt que le code.
+# Chaque valeur est commentée avec sa source (vérifiée le 7 déc. 2026).
+
+# Département étudié : 2 caractères (ex. "92", "2A") ou 3 pour l'outre-mer (ex. "974").
+# 92 (Hauts-de-Seine) est un bon terrain B2B : nombreux sièges d'entreprises.
+departement: "92"
+
+sirene:
+  # Jeu de données INSEE sur data.gouv.fr (Licence Ouverte 2.0, mise à jour mensuelle)
+  # https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret
+  dataset_slug: base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret
+  api_datasets: https://www.data.gouv.fr/api/1/datasets/
+  # Les ressources sont retrouvées par leur titre via l'API data.gouv.fr ;
+  # les identifiants ci-dessous servent de secours (titres relevés le 7 déc. 2026 :
+  # « Sirene : Fichier StockEtablissement - 01 décembre 2026 (format parquet) », 2,1 Go
+  # « Sirene : Fichier StockUniteLegale - 01 décembre 2026 (format parquet) », 688 Mo).
+  ressources:
+    etablissements:
+      titre_regex: "^Sirene : Fichier StockEtablissement - .*\\(format parquet\\)$"
+      id_secours: a29c1297-1f92-4e2a-8f6b-8c902ce96c5f
+      fichier_local: StockEtablissement.parquet
+    unites_legales:
+      titre_regex: "^Sirene : Fichier StockUniteLegale - .*\\(format parquet\\)$"
+      id_secours: 350182c9-148a-46e0-8389-76c2ec1374a3
+      fichier_local: StockUniteLegale.parquet
+  url_stable: "https://www.data.gouv.fr/api/1/datasets/r/{id}"
+
+crm:
+  # Fichier CRM SYNTHÉTIQUE généré à partir de SIRENE (aucune donnée client réelle).
+  nb_comptes: 1500
+  graine_aleatoire: 42
+
+rapprochement:
+  # Seuil de similarité Jaro-Winkler (0 à 1) pour accepter un rapprochement par nom.
+  seuil_similarite_nom: 0.92
+  # Écart minimal entre le 1er et le 2e candidat ; en dessous : « ambigu ».
+  ecart_min_candidats: 0.02
+
+chemins:
+  brut: data/raw
+  base: data/crm_sirene.duckdb
+  crm: data/crm/crm_comptes.csv
+  exports: exports

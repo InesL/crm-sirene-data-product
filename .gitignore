@@ -1,0 +1,19 @@
+# Environnement Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Données : jamais dans Git (volumineuses, régénérables, et SIRENE contient des données
+# à caractère personnel — on ne les republie pas)
+data/
+exports/
+
+# Fichiers Power BI de travail (garde-les hors du dépôt ou utilise le format .pbip)
+*.pbix
+
+# Éditeurs / systèmes
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
